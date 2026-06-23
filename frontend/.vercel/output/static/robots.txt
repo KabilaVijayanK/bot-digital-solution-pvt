@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thebot.agency/sitemap.xml
+
+# Block common slow or malicious crawlers if needed
+# Disallow: /admin
+# Disallow: /secret
