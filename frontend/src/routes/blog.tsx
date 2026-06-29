@@ -1,6 +1,8 @@
 import { createFileRoute, Link, Outlet, useParams } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHero, HeroStatsCard } from "../components/sections/PageHero";
+import { PortalDebugPanel } from "../components/ui/PortalDebugPanel";
+import { usePortalBlogs } from "../hooks/usePortalBlogs";
 import { POSTS } from "../data/blog";
 import { getPageHead } from "../data/seo";
 
@@ -15,7 +17,7 @@ function BlogPage() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [error, setError] = useState("");
-  const posts = POSTS;
+  const { mergedPosts: posts, debug } = usePortalBlogs(POSTS);
 
   if (!showList) {
     return <Outlet />;
@@ -137,6 +139,7 @@ function BlogPage() {
               </form>
             )}
           </div>
+          <PortalDebugPanel debug={debug} />
         </div>
       </section>
     </>

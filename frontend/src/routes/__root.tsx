@@ -10,7 +10,7 @@ import {
 import appCss from "../styles.css?url";
 import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
-import { SideCTA, WhatsAppButton } from "../components/layout/FloatingElements";
+import { SideCTA, WhatsAppButton, ContactCard } from "../components/layout/FloatingElements";
 import { Toaster } from "../components/ui/sonner";
 import { SEO, SEO_KEYWORDS, getRootHead } from "../data/seo";
 
@@ -92,6 +92,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
+      <ContactCard />
       <SideCTA />
       <WhatsAppButton />
       <Toaster />

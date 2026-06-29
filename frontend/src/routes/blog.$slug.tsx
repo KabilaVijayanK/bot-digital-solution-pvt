@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { POSTS } from "../data/blog";
 import { getBlogPostHead } from "../data/seo";
+import { usePortalBlogs } from "../hooks/usePortalBlogs";
 
 export const Route = createFileRoute("/blog/$slug")({
   component: BlogDetailPage,
@@ -10,8 +11,9 @@ export const Route = createFileRoute("/blog/$slug")({
 
 function BlogDetailPage() {
   const { slug } = Route.useParams();
-  const post = POSTS.find((item) => item.slug === slug);
-  const related = POSTS.filter((item) => item.slug !== slug).slice(0, 3);
+  const { mergedPosts: posts } = usePortalBlogs(POSTS);
+  const post = posts.find((item) => item.slug === slug);
+  const related = posts.filter((item) => item.slug !== slug).slice(0, 3);
 
   if (!post) {
     return (
@@ -55,9 +57,14 @@ function BlogDetailPage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[2rem] shadow-[0_25px_80px_rgba(15,23,42,0.08)]">
-          <img src={post.image} alt={post.title} className="w-full object-covermicovermiddle h-[420px]" />
-        </div>
+        <figure className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] shadow-[0_25px_80px_rgba(15,23,42,0.08)]">
+          <img
+            src={post.image}
+            alt={post.title}
+            loading="lazy"
+            className="w-full max-h-[780px] object-cover object-center"
+          />
+        </figure>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.85fr_1fr]">
           <article className="space-y-8">
